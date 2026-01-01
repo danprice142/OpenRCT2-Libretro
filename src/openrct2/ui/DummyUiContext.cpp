@@ -8,6 +8,7 @@
  *****************************************************************************/
 
 #include "../drawing/X8DrawingEngine.h"
+#include "../Input.h"
 #include "UiContext.h"
 #include "WindowManager.h"
 
@@ -121,7 +122,8 @@ namespace OpenRCT2::Ui
         // Input
         const CursorState* GetCursorState() override
         {
-            return nullptr;
+            static CursorState dummyCursorState{};
+            return &dummyCursorState;
         }
         CursorID GetCursor() override
         {
@@ -148,11 +150,13 @@ namespace OpenRCT2::Ui
         }
         const uint8_t* GetKeysState() override
         {
-            return nullptr;
+            static uint8_t dummyKeysState[256]{};
+            return dummyKeysState;
         }
         const uint8_t* GetKeysPressed() override
         {
-            return nullptr;
+            static uint8_t dummyKeysPressed[256]{};
+            return dummyKeysPressed;
         }
         void SetKeysPressed(uint32_t /*keysym*/, uint8_t /*scancode*/) override
         {

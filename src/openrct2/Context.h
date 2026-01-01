@@ -135,6 +135,9 @@ namespace OpenRCT2
         virtual void Finish() = 0;
         virtual void Quit() = 0;
 
+        // Run a single frame (for libretro/external loop integration)
+        virtual void RunFrame() = 0;
+
         virtual bool HasNewVersionInfo() const = 0;
         virtual const NewVersionInfo* GetNewVersionInfo() const = 0;
 

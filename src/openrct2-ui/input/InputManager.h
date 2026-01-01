@@ -9,9 +9,15 @@
 
 #pragma once
 
+#ifdef OPENRCT2_LIBRETRO
+#include <openrct2-libretro/input/InputManager.h>
+#else
+
 #include <openrct2/world/Location.hpp>
+#include <cstdint>
 #include <queue>
 #include <string_view>
+#include <vector>
 
 typedef struct _SDL_GameController SDL_GameController;
 typedef union SDL_Event SDL_Event;
@@ -20,6 +26,25 @@ namespace OpenRCT2::Ui
 {
     class RegisteredShortcut;
     struct ShortcutInput;
+
+#ifdef none
+#    undef none
+#endif
+#ifdef shift
+#    undef shift
+#endif
+#ifdef ctrl
+#    undef ctrl
+#endif
+#ifdef alt
+#    undef alt
+#endif
+#ifdef cmd
+#    undef cmd
+#endif
+#ifdef ModifierKey
+#    undef ModifierKey
+#endif
 
     enum class InputDeviceKind
     {
@@ -95,3 +120,5 @@ namespace OpenRCT2::Ui
         void process();
     };
 } // namespace OpenRCT2::Ui
+
+#endif

@@ -9,7 +9,11 @@
 
 #pragma once
 
+#ifdef OPENRCT2_LIBRETRO
+#include <openrct2-libretro/input/InputManager.h>
+#else
 #include "InputManager.h"
+#endif
 
 #include <cstdint>
 #include <functional>

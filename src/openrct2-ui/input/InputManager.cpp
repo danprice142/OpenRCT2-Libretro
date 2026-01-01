@@ -9,6 +9,8 @@
 
 #include "InputManager.h"
 
+#ifndef OPENRCT2_LIBRETRO
+
 #include "ShortcutIds.h"
 
 #include <SDL.h>
@@ -30,6 +32,23 @@
 #include <openrct2/ui/UiContext.h>
 #include <openrct2/ui/WindowManager.h>
 
+#ifdef none
+#    undef none
+#endif
+#ifdef shift
+#    undef shift
+#endif
+#ifdef ctrl
+#    undef ctrl
+#endif
+#ifdef alt
+#    undef alt
+#endif
+#ifdef cmd
+#    undef cmd
+#endif
+
+using namespace OpenRCT2;
 using namespace OpenRCT2::Ui;
 
 InputManager::InputManager()
@@ -586,3 +605,5 @@ bool InputManager::hasTextInputFocus() const
 
     return false;
 }
+
+#endif // OPENRCT2_LIBRETRO

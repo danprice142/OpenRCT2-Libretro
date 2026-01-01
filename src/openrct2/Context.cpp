@@ -1278,7 +1278,7 @@ namespace OpenRCT2
         }
 #endif // __EMSCRIPTEN__
 
-        void RunFrame()
+        void RunFrame() override
         {
             PROFILED_FUNCTION();
 

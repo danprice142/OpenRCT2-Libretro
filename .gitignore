@@ -312,3 +312,9 @@ discord-rpc
 
 # CMake
 cmake-build-*/
+
+# Libretro build
+build-libretro/
+
+# Build object files
+/obj/
